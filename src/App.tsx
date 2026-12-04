@@ -59,7 +59,7 @@ import {
 } from './lib/firestoreService.ts';
 import { filterByEnvironment } from './lib/csvUtils.ts';
 import { seedTenAuthorizedDemoRecords } from './lib/seedDemoData.ts';
-import { apiFetch } from './lib/apiClient.ts';
+import { apiFetch, isApiBackendConfigured } from './lib/apiClient.ts';
 import type {
   Advertisement,
   AdvertisementLocation,
@@ -168,18 +168,20 @@ function MegaManagerShell() {
         try {
           await testConnection();
           await ensureUserProfile(nextUser.uid, nextUser.email, nextUser.displayName || '');
-          const status = await apiFetch<{
-            geminiConfigured: boolean;
-            mapsConfigured: boolean;
-            mapsBrowserKey: string;
-            gmailOAuthSupported: boolean;
-          }>('/api/integrations/status');
-          setIntegrationsStatus({
-            geminiConfigured: status.geminiConfigured,
-            mapsConfigured: status.mapsConfigured || Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY),
-            mapsBrowserKey: status.mapsBrowserKey || import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '',
-            gmailOAuthSupported: status.gmailOAuthSupported,
-          });
+          if (isApiBackendConfigured()) {
+            const status = await apiFetch<{
+              geminiConfigured: boolean;
+              mapsConfigured: boolean;
+              mapsBrowserKey: string;
+              gmailOAuthSupported: boolean;
+            }>('/api/integrations/status');
+            setIntegrationsStatus({
+              geminiConfigured: status.geminiConfigured,
+              mapsConfigured: status.mapsConfigured || Boolean(import.meta.env.VITE_GOOGLE_MAPS_API_KEY),
+              mapsBrowserKey: status.mapsBrowserKey || import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '',
+              gmailOAuthSupported: status.gmailOAuthSupported,
+            });
+          }
         } catch (err) {
           console.error('Initialization error:', err);
           pushToast(

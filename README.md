@@ -23,5 +23,8 @@ This contains everything you need to run your app locally.
 
 The GitHub Actions workflow builds the Vite app and deploys `dist` to
 `https://clintoo-weisei.github.io/megapro/`. Set the repository's Pages source
-to **GitHub Actions**. The Pages site hosts the frontend only; the Express API
-must be deployed separately for API-backed features.
+to **GitHub Actions**. The Pages site hosts the frontend only; the Express API must be deployed
+separately for API-backed features. Set the repository Actions variable
+`VITE_API_BASE_URL` to the HTTPS origin of that API. Until it is configured,
+Google sign-in and Firestore features still work, while API-backed features
+show a clear unavailable-backend message instead of the GitHub Pages 404 HTML.
