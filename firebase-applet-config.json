@@ -1,12 +1,12 @@
 {
-  "projectId": "gen-lang-client-0478900163",
-  "appId": "1:438919128193:web:6f7612f84b2f8214c41980",
-  "apiKey": "AIzaSyDKHS4V0KDzPHl_QvB6EIkreHLuKFbqe9k",
-  "authDomain": "gen-lang-client-0478900163.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-fde783d9-7416-4328-b3ba-bd943de6a3ac",
-  "storageBucket": "gen-lang-client-0478900163.firebasestorage.app",
-  "messagingSenderId": "438919128193",
+  "projectId": "clintonweisei-76925",
+  "appId": "1:800617479904:web:baabe1e96680428bb51a85",
+  "apiKey": "AIzaSyDpRmQ9jVQFVv1ZSsr52-zO7acLdmJ3Vvw",
+  "authDomain": "clintonweisei-76925.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "databaseURL": "https://clintonweisei-76925-default-rtdb.firebaseio.com",
+  "storageBucket": "clintonweisei-76925.firebasestorage.app",
+  "messagingSenderId": "800617479904",
   "measurementId": "",
-  "oAuthClientId": "438919128193-jgf5490rcmqeh0tn0p2s1fcqau5mmrf6.apps.googleusercontent.com",
   "recaptchaSiteKey": ""
 }

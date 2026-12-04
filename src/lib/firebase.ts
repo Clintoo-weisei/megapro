@@ -11,8 +11,8 @@ import { doc, getDocFromServer, getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = initializeApp(firebaseConfig);
-const dbId = (firebaseConfig as { firestoreDatabaseId?: string }).firestoreDatabaseId || 'ai-studio-fde783d9-7416-4328-b3ba-bd943de6a3ac';
-export const db = getFirestore(app, dbId);
+const dbId = firebaseConfig.firestoreDatabaseId;
+export const db = dbId ? getFirestore(app, dbId) : getFirestore(app);
 export const auth = getAuth(app);
 
 export const GOOGLE_WORKSPACE_SCOPES = [
